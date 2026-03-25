@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Smart Health Guardian</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- =========================
+       NAVBAR
+  ========================== -->
+  <header class="navbar">
+    <div class="brand">
+      <span class="logo-icon">🧠</span>
+      <div>
+        <h2>AI Smart Health Guardian</h2>
+        <p>Smart health assistant for quick guidance</p>
+      </div>
+    </div>
+
+    <!-- Login area -->
+    <div class="login-box" id="loginBox">
+      <input id="username" type="text" placeholder="Username" />
+      
+      <div class="password-wrapper">
+        <input id="password" type="password" placeholder="Password" />
+        <button type="button" class="toggle-password-btn" onclick="togglePassword()">Show</button>
+      </div>
+
+      <button onclick="signup()">Signup</button>
+      <button onclick="login()">Login</button>
+    </div>
+  </header>
+
+  <!-- =========================
+       HERO
+  ========================== -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>AI-Powered Health Support</h1>
+      <p>
+        Analyze symptoms, preview skin images, save history, and generate reports
+        with a modern responsive interface.
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================
+       MAIN GRID
+  ========================== -->
+  <main class="container">
+
+    <!-- Symptom Checker -->
+    <section class="card glass">
+      <h2>💬 AI Symptom Checker</h2>
+      <p class="card-subtitle">Describe your symptoms in simple words.</p>
+
+      <textarea id="msg" placeholder="Example: I have fever, cough, and body pain..."></textarea>
+
+      <div class="btn-row">
+        <button onclick="sendMsg()">Analyze Symptoms</button>
+        <button class="secondary-btn" onclick="generatePDF()">Generate PDF</button>
+      </div>
+
+      <p id="loading" class="loader-text" style="display:none;">
+        Analyzing<span id="dots"></span>
+      </p>
+
+      <div id="reply" class="output-box"></div>
+    </section>
+
+    <!-- Image Detection -->
+    <section class="card glass">
+      <h2>🖼️ Skin Image Detection</h2>
+      <p class="card-subtitle">Select an image and preview it before analysis.</p>
+
+      <input type="file" id="image" accept="image/*" onchange="previewImage(event)" />
+
+      <!-- Real image preview -->
+      <div class="image-preview-box">
+        <img id="preview" src="" alt="Image Preview" style="display:none;" />
+        <p id="previewText">No image selected</p>
+      </div>
+
+      <div class="btn-row">
+        <button onclick="uploadImage()">Upload & Analyze</button>
+      </div>
+
+      <p id="imgLoading" class="loader-text" style="display:none;">
+        Analyzing image<span id="imgDots"></span>
+      </p>
+
+      <div id="imgResult" class="output-box"></div>
+    </section>
+
+    <!-- History -->
+    <section class="card glass">
+      <h2>📜 User History</h2>
+      <p class="card-subtitle">View previously analyzed symptom conversations.</p>
+
+      <div class="btn-row">
+        <button onclick="getHistory()">Load History</button>
+        <button class="danger-btn" onclick="logout()">Logout</button>
+      </div>
+
+      <div id="historyBox" class="history-box"></div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
